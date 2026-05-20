@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Competitive Analysis | Blue Dolphin Pool Service</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f4f0;
+  --card:#fffefa;
+  --ink:#1a1614;
+  --muted:#6b5f55;
+  --hairline:rgba(26,22,20,.12);
+  --terracotta:#c45d3e;
+  --royal:#1947b8;
+  --teal:#2dbfa5;
+  --navy:#0a1f44;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'DM Sans',system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  font-size:15px;
+  line-height:1.6;
+  position:relative;
+  min-height:100vh;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.06 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  opacity:.5;
+  z-index:0;
+}
+.wrap{max-width:920px;margin:0 auto;padding:64px 48px;position:relative;z-index:1}
+h1,h2,h3,h4{font-family:'Instrument Serif',serif;font-weight:400;line-height:1.1;letter-spacing:-.01em;margin:0 0 .4em}
+h1{font-size:64px}
+h2{font-size:40px;margin-top:48px}
+h3{font-size:28px}
+h4{font-size:22px}
+p{margin:0 0 1em;color:#2a221d}
+a{color:var(--terracotta)}
+.eyebrow{font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--terracotta);font-weight:600}
+.cover{
+  border-top:1px solid var(--hairline);
+  border-bottom:1px solid var(--hairline);
+  padding:56px 0;
+  margin-bottom:32px;
+}
+.badge{
+  display:inline-block;
+  padding:6px 14px;
+  background:var(--terracotta);
+  color:#fff;
+  font-size:11px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  border-radius:999px;
+  font-weight:600;
+}
+.cover-meta{display:flex;justify-content:space-between;align-items:flex-end;margin-top:48px;font-size:13px;color:var(--muted)}
+.cover-meta strong{color:var(--ink);display:block;font-size:14px;letter-spacing:.05em;text-transform:uppercase}
+
+.card{
+  background:var(--card);
+  border-left:4px solid var(--terracotta);
+  padding:28px 32px;
+  margin:20px 0;
+  border-radius:4px;
+  box-shadow:0 1px 0 rgba(26,22,20,.04);
+  transition:box-shadow .25s ease;
+}
+.card:hover{box-shadow:0 8px 30px rgba(26,22,20,.08)}
+.card.royal{border-left-color:var(--royal)}
+.card.teal{border-left-color:var(--teal)}
+.card.navy{border-left-color:var(--navy)}
+
+.phase-num{font-family:'Instrument Serif',serif;font-size:80px;color:var(--terracotta);opacity:.18;line-height:1;margin-bottom:-20px}
+
+.tag{
+  display:inline-block;
+  font-size:11px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  font-weight:600;
+  padding:4px 12px;
+  border-radius:999px;
+  background:rgba(196,93,62,.1);
+  color:var(--terracotta);
+  margin:4px 6px 4px 0;
+}
+.tag.royal{background:rgba(25,71,184,.1);color:var(--royal)}
+.tag.teal{background:rgba(45,191,165,.14);color:#1f8b78}
+
+.swatch-row{display:flex;gap:8px;margin:12px 0 4px;flex-wrap:wrap}
+.swatch{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:4px 10px 4px 4px;
+  border-radius:999px;
+  background:#fff;
+  border:1px solid var(--hairline);
+  font-size:11px;
+  font-family:'DM Sans',monospace;
+  letter-spacing:.04em;
+}
+.swatch i{display:inline-block;width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.06)}
+
+.competitor{margin-bottom:20px}
+.competitor .head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.competitor h4{margin:0}
+.competitor .site-link{font-size:13px;letter-spacing:.02em;color:var(--terracotta);text-decoration:none;border-bottom:1px solid var(--terracotta);padding-bottom:1px;font-weight:500;display:inline-block;margin-bottom:8px}
+.competitor .site-link:hover{color:#9a3f25;border-bottom-color:#9a3f25}
+.competitor .score{font-family:'Instrument Serif',serif;font-size:30px;color:var(--terracotta)}
+.criteria{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 16px;margin-top:12px;font-size:12px;color:var(--muted)}
+.criteria b{color:var(--ink);font-weight:500;display:inline-block;min-width:120px}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  background:var(--card);
+  font-size:13px;
+  margin:20px 0;
+  border-radius:4px;
+  overflow:hidden;
+  box-shadow:0 1px 0 rgba(26,22,20,.04);
+}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--hairline)}
+th{background:rgba(196,93,62,.08);font-weight:600;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+td.num{text-align:center;font-variant-numeric:tabular-nums;font-weight:500}
+td.total{font-weight:700;color:var(--terracotta)}
+tr:last-child td{border-bottom:none}
+
+.pattern{
+  background:var(--card);
+  padding:24px 28px;
+  border-radius:4px;
+  margin:16px 0;
+  border-left:4px solid var(--teal);
+}
+.pattern .n{font-family:'Instrument Serif',serif;font-size:42px;color:var(--teal);opacity:.5;line-height:1;display:block;margin-bottom:4px}
+.pattern h4{margin:0 0 8px}
+
+.flow-connector{
+  display:block;
+  height:48px;
+  margin:0 auto;
+  width:2px;
+  background:repeating-linear-gradient(180deg,var(--hairline) 0 6px,transparent 6px 12px);
+}
+
+.footer{
+  margin-top:80px;
+  padding-top:32px;
+  border-top:1px solid var(--hairline);
+  font-size:12px;
+  color:var(--muted);
+  letter-spacing:.04em;
+  text-align:center;
+}
+.confidential{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+
+@media (max-width:640px){
+  .wrap{padding:40px 22px}
+  h1{font-size:42px}
+  h2{font-size:30px}
+  h3{font-size:22px}
+  .cover-meta{flex-direction:column;gap:16px;align-items:flex-start}
+  .criteria{grid-template-columns:1fr}
+}
+
+@media print{
+  body{background:#fff}
+  body::before{display:none}
+  .wrap{max-width:none;padding:24px 28px}
+  .card,.pattern,table{box-shadow:none;page-break-inside:avoid}
+  h2{page-break-after:avoid}
+  .flow-connector{height:24px}
+  a{color:var(--terracotta);text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="cover">
+    <span class="badge">Competitive Analysis</span>
+    <h1 style="margin-top:18px">Blue Dolphin Pool Service</h1>
+    <p style="font-size:18px;color:var(--muted);max-width:600px;margin-top:8px">A research-backed look at where Blue Dolphin sits in the Pine Belt pool service market, and the design and content choices that will move it to the top of the local field.</p>
+    <div class="cover-meta">
+      <div><strong>Prepared for</strong>Blue Dolphin Pool Service, Hattiesburg MS</div>
+      <div><strong>Date</strong>May 2026</div>
+      <div><strong>Scope</strong>10 competitors reviewed, 5 deep-profiled</div>
+    </div>
+  </section>
+
+  <h2 class="eyebrow" style="font-family:'DM Sans',sans-serif;font-size:11px">Executive Summary</h2>
+  <div class="card royal">
+    <p style="font-family:'Instrument Serif',serif;font-size:24px;line-height:1.4;color:var(--ink);margin-bottom:12px">Blue Dolphin sits on a strong local foundation but trails competitors on website experience. The current site has four pages of thin content, no testimonials, no founder story, no clear call to action, and no service-area positioning.</p>
+    <p>The good news: the bar in the Pine Belt is low. Adcock Pool &amp; Spa and Kincan are the two real local rivals, and both have meaningful gaps that a focused rebuild can exploit. National luxury operators (Tortorella, Best Pool) set the design ceiling worth borrowing from. The recommended rebuild centers on five patterns proven across the top of the field: one repeated primary CTA, heritage-led trust signals, photography-first design, narrative service descriptions, and explicit local geography in the headline.</p>
+  </div>
+
+  <div class="flow-connector"></div>
+
+  <h2>Competitor Profiles</h2>
+  <p style="color:var(--muted);max-width:640px">Five competitors scored highest in the initial sweep. Two are direct local rivals; three are national benchmarks worth designing toward.</p>
+
+  <div class="card royal competitor">
+    <div class="head">
+      <div>
+        <h4>ASP, America's Swimming Pool Company</h4>
+        <a class="site-link" href="https://www.asppoolco.com/hattiesburg/" target="_blank" rel="noopener">asppoolco.com/hattiesburg</a>
+      </div>
+      <span class="score">70 / 80</span>
+    </div>
+    <div class="swatch-row">
+      <span class="swatch"><i style="background:#0b2545"></i>#0B2545</span>
+      <span class="swatch"><i style="background:#3aa1ce"></i>#3AA1CE</span>
+      <span class="swatch"><i style="background:#ffffff"></i>#FFFFFF</span>
+    </div>
+    <p><b>Strengths.</b> "Clean Water Matters®" tagline drills value home in three words. Service request CTA pinned in the nav. Before and after galleries throughout. Licensing badges visible.</p>
+    <p><b>Weaknesses.</b> Feels corporate. No local personality. Long state-by-state location grid pushes Hattiesburg context off-screen.</p>
+    <p><b>Steal.</b> Persistent service request CTA in the nav, and the certification badge row directly under the hero.</p>
+    <div class="criteria">
+      <span><b>Visibility</b>9/10</span><span><b>Reviews</b>9/10</span>
+      <span><b>Design</b>8/10</span><span><b>Mobile</b>9/10</span>
+      <span><b>Content</b>9/10</span><span><b>Proof</b>9/10</span>
+      <span><b>CTA</b>9/10</span><span><b>Speed</b>8/10</span>
+    </div>
+  </div>
+
+  <div class="card competitor">
+    <div class="head">
+      <div>
+        <h4>Tortorella Group</h4>
+        <a class="site-link" href="https://www.tortorella.com/swimming-pool-maintenance-cleaning-and-repair-services/" target="_blank" rel="noopener">tortorella.com</a>
+      </div>
+      <span class="score">69 / 80</span>
+    </div>
+    <div class="swatch-row">
+      <span class="swatch"><i style="background:#0a0a0a"></i>#0A0A0A</span>
+      <span class="swatch"><i style="background:#1c3550"></i>#1C3550</span>
+      <span class="swatch"><i style="background:#f4f1ec"></i>#F4F1EC</span>
+    </div>
+    <p><b>Strengths.</b> "We don't just maintain pools, we nurture them" puts emotional language on a commodity service. Multiple Get a Quote entry points. White-glove framing throughout.</p>
+    <p><b>Weaknesses.</b> Aspirational tone wouldn't land in the Pine Belt. We want warmer, not colder.</p>
+    <p><b>Steal.</b> Framing a service plan as a relationship, not a transaction. Heritage line (40 years) used as the primary trust signal.</p>
+    <div class="criteria">
+      <span><b>Visibility</b>7/10</span><span><b>Reviews</b>8/10</span>
+      <span><b>Design</b>10/10</span><span><b>Mobile</b>9/10</span>
+      <span><b>Content</b>9/10</span><span><b>Proof</b>9/10</span>
+      <span><b>CTA</b>9/10</span><span><b>Speed</b>8/10</span>
+    </div>
+  </div>
+
+  <div class="card teal competitor">
+    <div class="head">
+      <div>
+        <h4>Best Pool</h4>
+        <a class="site-link" href="https://bestpool.com/" target="_blank" rel="noopener">bestpool.com</a>
+      </div>
+      <span class="score">70 / 80</span>
+    </div>
+    <div class="swatch-row">
+      <span class="swatch"><i style="background:#0c2e63"></i>#0C2E63</span>
+      <span class="swatch"><i style="background:#2aa5b8"></i>#2AA5B8</span>
+      <span class="swatch"><i style="background:#f7f9fa"></i>#F7F9FA</span>
+    </div>
+    <p><b>Strengths.</b> "You Deserve the Best Pool Service" as a permission-granting headline. Top-50 ranking proof. Photography is the design.</p>
+    <p><b>Weaknesses.</b> Tries to do design and build alongside service. Splits the brand focus.</p>
+    <p><b>Steal.</b> Trust badges (CPO-certified, industry rankings) lined up below the hero. The blue plus teal palette is a sibling of Blue Dolphin's own logo colors.</p>
+    <div class="criteria">
+      <span><b>Visibility</b>8/10</span><span><b>Reviews</b>9/10</span>
+      <span><b>Design</b>9/10</span><span><b>Mobile</b>9/10</span>
+      <span><b>Content</b>9/10</span><span><b>Proof</b>9/10</span>
+      <span><b>CTA</b>9/10</span><span><b>Speed</b>8/10</span>
+    </div>
+  </div>
+
+  <div class="card navy competitor">
+    <div class="head">
+      <div>
+        <h4>Adcock Pool, Spa &amp; Billiards</h4>
+        <a class="site-link" href="https://adcockpoolandspa.com/" target="_blank" rel="noopener">adcockpoolandspa.com</a>
+      </div>
+      <span class="score">64 / 80</span>
+    </div>
+    <div class="swatch-row">
+      <span class="swatch"><i style="background:#1f5587"></i>#1F5587</span>
+      <span class="swatch"><i style="background:#d4a373"></i>#D4A373</span>
+      <span class="swatch"><i style="background:#ffffff"></i>#FFFFFF</span>
+    </div>
+    <p><b>Strengths.</b> "Custom Pools Built for Mississippi Backyards" is a textbook locally anchored headline. Master Pools Guild awards displayed. Reader's Choice annual badges.</p>
+    <p><b>Weaknesses.</b> Site sprawl across billiards, saunas, hot tubs, and financing dilutes the pool service story.</p>
+    <p><b>Steal.</b> Built-for-Mississippi geographic anchoring. Award badges as social proof. A service area map.</p>
+    <div class="criteria">
+      <span><b>Visibility</b>8/10</span><span><b>Reviews</b>8/10</span>
+      <span><b>Design</b>7/10</span><span><b>Mobile</b>8/10</span>
+      <span><b>Content</b>8/10</span><span><b>Proof</b>9/10</span>
+      <span><b>CTA</b>8/10</span><span><b>Speed</b>8/10</span>
+    </div>
+  </div>
+
+  <div class="card competitor">
+    <div class="head">
+      <div>
+        <h4>Kincan Water Solution</h4>
+        <a class="site-link" href="https://www.kincanllc.com/" target="_blank" rel="noopener">kincanllc.com</a>
+      </div>
+      <span class="score">56 / 80</span>
+    </div>
+    <div class="swatch-row">
+      <span class="swatch"><i style="background:#c1272d"></i>#C1272D</span>
+      <span class="swatch"><i style="background:#1c1c1c"></i>#1C1C1C</span>
+      <span class="swatch"><i style="background:#ffffff"></i>#FFFFFF</span>
+    </div>
+    <p><b>Strengths.</b> Strong testimonial section with quoted price differential (30 percent better than competitors). Senior and military discount called out.</p>
+    <p><b>Weaknesses.</b> Red palette feels emergency-services rather than poolside. Forms feel dated. Limited real photography.</p>
+    <p><b>Steal.</b> The testimonial-with-specific-claim approach. Discount or incentive front-and-center.</p>
+    <div class="criteria">
+      <span><b>Visibility</b>7/10</span><span><b>Reviews</b>8/10</span>
+      <span><b>Design</b>6/10</span><span><b>Mobile</b>7/10</span>
+      <span><b>Content</b>7/10</span><span><b>Proof</b>7/10</span>
+      <span><b>CTA</b>7/10</span><span><b>Speed</b>7/10</span>
+    </div>
+  </div>
+
+  <div class="flow-connector"></div>
+
+  <h2>Side-by-Side Scorecard</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Company</th><th>Vis</th><th>Rev</th><th>Des</th><th>Mob</th><th>Con</th><th>Prf</th><th>CTA</th><th>Spd</th><th>Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>ASP Hattiesburg</td><td class="num">9</td><td class="num">9</td><td class="num">8</td><td class="num">9</td><td class="num">9</td><td class="num">9</td><td class="num">9</td><td class="num">8</td><td class="num total">70</td></tr>
+      <tr><td>Tortorella Group</td><td class="num">7</td><td class="num">8</td><td class="num">10</td><td class="num">9</td><td class="num">9</td><td class="num">9</td><td class="num">9</td><td class="num">8</td><td class="num total">69</td></tr>
+      <tr><td>Best Pool</td><td class="num">8</td><td class="num">9</td><td class="num">9</td><td class="num">9</td><td class="num">9</td><td class="num">9</td><td class="num">9</td><td class="num">8</td><td class="num total">70</td></tr>
+      <tr><td>Adcock Pool &amp; Spa</td><td class="num">8</td><td class="num">8</td><td class="num">7</td><td class="num">8</td><td class="num">8</td><td class="num">9</td><td class="num">8</td><td class="num">8</td><td class="num total">64</td></tr>
+      <tr><td>Kincan Water Solution</td><td class="num">7</td><td class="num">8</td><td class="num">6</td><td class="num">7</td><td class="num">7</td><td class="num">7</td><td class="num">7</td><td class="num">7</td><td class="num total">56</td></tr>
+      <tr style="background:rgba(45,191,165,.06)"><td><b>Blue Dolphin (today)</b></td><td class="num">5</td><td class="num">6</td><td class="num">4</td><td class="num">5</td><td class="num">4</td><td class="num">3</td><td class="num">3</td><td class="num">6</td><td class="num total">36</td></tr>
+    </tbody>
+  </table>
+
+  <div class="flow-connector"></div>
+
+  <h2>SEO Landscape</h2>
+  <div class="card">
+    <h4 style="margin-bottom:14px">High-intent local keywords with weak competition</h4>
+    <div>
+      <span class="tag royal">pool service Hattiesburg MS</span>
+      <span class="tag royal">pool liner replacement Hattiesburg</span>
+      <span class="tag royal">vinyl pool liner Mississippi</span>
+      <span class="tag royal">pool equipment repair Pine Belt</span>
+      <span class="tag royal">weekly pool cleaning Hattiesburg</span>
+    </div>
+    <h4 style="margin-top:24px;margin-bottom:14px">Long-tail evergreen content opportunities</h4>
+    <div>
+      <span class="tag teal">cost of pool liner replacement in Mississippi</span>
+      <span class="tag teal">when to replaster vs. repaint a pool</span>
+      <span class="tag teal">closing a Mississippi pool for winter</span>
+      <span class="tag teal">saltwater vs. chlorine in Mississippi heat</span>
+    </div>
+    <p style="margin-top:20px"><b>Headline finding.</b> None of the direct local competitors implement LocalBusiness or Service schema correctly, and most have thin or no blog content. A handful of well-written service-area landing pages plus 3 to 5 evergreen posts would put Blue Dolphin in the top 3 local results inside a year.</p>
+  </div>
+
+  <div class="flow-connector"></div>
+
+  <h2>Patterns of the Top 10%</h2>
+  <p style="color:var(--muted);max-width:640px">Five patterns separate elite pool service websites from average ones. These show up in every top-five site we profiled, and almost none of the bottom-ranked ones.</p>
+
+  <div class="pattern">
+    <span class="n">01</span>
+    <h4>One primary CTA, repeated everywhere</h4>
+    <p>Get a Quote or Request Service appears in the nav, in the hero, on every service card, and in the footer. Never a maze. Phone is the secondary fallback.</p>
+  </div>
+  <div class="pattern">
+    <span class="n">02</span>
+    <h4>Heritage as the load-bearing trust signal</h4>
+    <p>Every top site leads with years in business: 40 years in the Hamptons, Since 1973. Pool service is a recurring relationship, so longevity beats awards.</p>
+  </div>
+  <div class="pattern">
+    <span class="n">03</span>
+    <h4>Photography carries the design</h4>
+    <p>Real pools, real water, real before-and-afters. Top sites are sixty percent or more image by visual weight. Stock photography is the tell of a low-tier site.</p>
+  </div>
+  <div class="pattern">
+    <span class="n">04</span>
+    <h4>Service framed as a relationship, not a checklist</h4>
+    <p>Tortorella "nurtures" pools. Best Pool talks about outdoor living. Average sites bullet-list cleaning, repair, maintenance with no narrative around the experience.</p>
+  </div>
+  <div class="pattern">
+    <span class="n">05</span>
+    <h4>Local geography in the headline</h4>
+    <p>"For Mississippi Backyards." "Southern California's one-stop." "Hamptons." A pool service business lives or dies on local trust, and the copy has to prove the operator is from here.</p>
+  </div>
+
+  <div class="flow-connector"></div>
+
+  <h2>Recommended Design Direction</h2>
+  <div class="card teal">
+    <h4>Palette</h4>
+    <div class="swatch-row" style="margin-bottom:12px">
+      <span class="swatch"><i style="background:#1947b8"></i>#1947B8 Royal</span>
+      <span class="swatch"><i style="background:#0a1f44"></i>#0A1F44 Navy</span>
+      <span class="swatch"><i style="background:#2dbfa5"></i>#2DBFA5 Teal</span>
+      <span class="swatch"><i style="background:#e6f4f9"></i>#E6F4F9 Water</span>
+    </div>
+    <p>Pulled straight from the Blue Dolphin logo and aligned with Best Pool's proven royal-plus-teal palette. The teal accent gives the brand a poolside feeling no local competitor owns.</p>
+
+    <h4 style="margin-top:24px">Typography</h4>
+    <p>Bricolage Grotesque for headings (friendly, modern, echoes the bold logo wordmark). Inter for body. Two families only.</p>
+
+    <h4 style="margin-top:24px">Structure</h4>
+    <p>Single-page scroll-driven layout with anchor nav. Hero, trust bar, services, about, process, service area, testimonials, gallery, FAQ, CTA, footer. Persistent Get a Free Quote button. Mobile sticky call bar.</p>
+
+    <h4 style="margin-top:24px">Animation</h4>
+    <p>Scroll-triggered fade-and-rise on every section. Parallax depth on hero. Stat count-ups. Hover lift on service cards. Reduced-motion respected.</p>
+  </div>
+
+  <footer class="footer">
+    <div class="confidential">Confidential. Prepared for Blue Dolphin Pool Service.</div>
+    <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--hairline)">
+      Created by <a href="https://www.chatbotboy.ai/" target="_blank" rel="noopener" style="color:var(--terracotta);font-weight:600;border-bottom:1px solid var(--terracotta);text-decoration:none">Chatbot Boy AI</a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

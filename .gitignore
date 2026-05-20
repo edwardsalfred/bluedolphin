@@ -1,0 +1,15 @@
+# Playwright MCP artifacts
+.playwright-mcp/
+
+# Root-level dev screenshots (keep site/assets/**)
+/desktop-*.png
+/mobile-*.png
+/lightbox-*.png
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
