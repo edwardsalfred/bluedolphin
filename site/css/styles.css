@@ -659,3 +659,113 @@ section.dark .section-head p{color:#a7b3c9}
   .lightbox-nav.next{right:10px}
   .lightbox-figure img{max-height:calc(100vh - 160px);border-radius:12px}
 }
+
+/* =========================================================
+   Scroll-driven video hero (dirty -> clean pool)
+   Overrides earlier .hero, .hero-grid, color rules.
+   ========================================================= */
+.hero-scroll-wrapper{
+  position:relative;
+  height:240vh;
+  background:var(--navy);
+}
+.hero{
+  position:sticky;
+  top:0;
+  height:100vh;
+  padding:0;
+  margin:0;
+  overflow:hidden;
+  background:var(--navy);
+  display:flex;
+  align-items:center;
+}
+.hero-video{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+  background:#0a1f44;
+  display:block;
+}
+.hero-overlay{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  background:
+    linear-gradient(90deg,
+      rgba(10,31,68,.88) 0%,
+      rgba(10,31,68,.62) 30%,
+      rgba(10,31,68,.20) 60%,
+      rgba(10,31,68,.05) 100%),
+    linear-gradient(180deg,
+      rgba(10,31,68,.35) 0%,
+      transparent 25%,
+      transparent 70%,
+      rgba(10,31,68,.55) 100%);
+}
+.hero .container{position:relative;z-index:2;width:100%}
+.hero-grid{display:block;max-width:620px;grid-template-columns:none;gap:0}
+.hero .eyebrow{color:rgba(255,255,255,.78)}
+.hero h1{color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.hero h1 .accent{
+  background:linear-gradient(120deg,#9fd1ff 0%,#5fe4cf 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-sub{color:rgba(255,255,255,.88);text-shadow:0 1px 12px rgba(0,0,0,.4)}
+.hero-meta{color:rgba(255,255,255,.78)}
+.hero-meta strong{color:#fff}
+.hero .btn.ghost{color:#fff;background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
+.hero .btn.ghost:hover{background:#fff;color:var(--navy);box-shadow:none}
+.hero-scroll-hint{
+  margin-top:36px;
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(255,255,255,.7);font-weight:600;
+}
+.hero-scroll-hint svg{animation:heroScrollBounce 1.8s ease-in-out infinite}
+@keyframes heroScrollBounce{
+  0%,100%{transform:translateY(0);opacity:.55}
+  50%{transform:translateY(5px);opacity:1}
+}
+.hero .wave-divider{
+  position:absolute;
+  left:0;right:0;bottom:-1px;
+  margin:0;
+  z-index:2;
+}
+
+/* Nav text needs to be light while sitting over the dark hero (before .scrolled) */
+.nav:not(.scrolled) .nav-brand .wordmark{color:#fff}
+.nav:not(.scrolled) .nav-brand .wordmark span{color:#9fd1ff}
+.nav:not(.scrolled) .nav-links a:not(.btn){color:rgba(255,255,255,.92)}
+.nav:not(.scrolled) .nav-links a:not(.btn):hover{color:#fff;background:rgba(255,255,255,.10)}
+.nav:not(.scrolled) .nav-toggle span{background:#fff}
+
+/* Tablet / mobile tuning */
+@media (max-width:980px){
+  .hero-scroll-wrapper{height:220vh}
+  .hero-grid{max-width:560px}
+}
+@media (max-width:720px){
+  .hero-scroll-wrapper{height:200vh}
+  .hero{padding:0}
+  .hero-overlay{
+    background:
+      linear-gradient(180deg,
+        rgba(10,31,68,.55) 0%,
+        rgba(10,31,68,.25) 35%,
+        rgba(10,31,68,.45) 70%,
+        rgba(10,31,68,.85) 100%);
+  }
+  .hero-grid{max-width:100%}
+  .hero-scroll-hint{margin-top:24px}
+}
+@media (prefers-reduced-motion: reduce){
+  .hero-scroll-wrapper{height:auto}
+  .hero{position:static;height:auto;padding:140px 0 80px;display:block}
+  .hero .container{display:flex;align-items:center;min-height:60vh}
+  .hero-scroll-hint{display:none}
+}

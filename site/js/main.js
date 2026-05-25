@@ -189,4 +189,90 @@
   // Year
   const yEl = document.getElementById('year');
   if (yEl) yEl.textContent = new Date().getFullYear();
+
+  // Hero scroll-driven video scrub (dirty pool -> clean pool)
+  (function initHeroVideoScrub(){
+    const canvas = document.querySelector('.hero-video');
+    const wrapper = document.querySelector('.hero-scroll-wrapper');
+    if (!canvas || !wrapper) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const TOTAL_FRAMES = 97;
+    const framePath = (i) => `/assets/pool-frames/frame_${String(i).padStart(4,'0')}.jpg`;
+    const ctx = canvas.getContext('2d');
+    const dpr = Math.max(1, Math.min(window.devicePixelRatio || 1, 2));
+    const frames = new Array(TOTAL_FRAMES);
+    let currentFrame = -1;
+    let ticking = false;
+    let firstReady = false;
+
+    function sizeCanvas(){
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      if (!w || !h) return;
+      canvas.width  = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+    }
+
+    function drawFrame(i){
+      const img = frames[i];
+      if (!img || !img.complete || !img.naturalWidth) return;
+      const cw = canvas.width, ch = canvas.height;
+      if (!cw || !ch) return;
+      const ir = img.naturalWidth / img.naturalHeight;
+      const cr = cw / ch;
+      let dw, dh, dx, dy;
+      if (ir > cr) {
+        // cover-fit: image wider than canvas -> match height, crop sides
+        dh = ch; dw = ch * ir; dx = (cw - dw) / 2; dy = 0;
+      } else {
+        dw = cw; dh = cw / ir; dx = 0; dy = (ch - dh) / 2;
+      }
+      ctx.drawImage(img, dx, dy, dw, dh);
+    }
+
+    function update(){
+      const rect = wrapper.getBoundingClientRect();
+      const total = wrapper.offsetHeight - window.innerHeight;
+      if (total <= 0) return;
+      const progress = Math.min(1, Math.max(0, -rect.top / total));
+      const frameIdx = Math.min(TOTAL_FRAMES - 1, Math.floor(progress * TOTAL_FRAMES));
+      if (frameIdx !== currentFrame){
+        currentFrame = frameIdx;
+        drawFrame(frameIdx);
+      }
+    }
+
+    function onScroll(){
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => { ticking = false; update(); });
+    }
+
+    function onResize(){
+      sizeCanvas();
+      currentFrame = -1;
+      update();
+    }
+
+    // Load first frame immediately so the canvas isn't blank
+    const first = new Image();
+    first.onload = () => {
+      frames[0] = first;
+      firstReady = true;
+      sizeCanvas();
+      drawFrame(0);
+      update();
+    };
+    first.src = framePath(1);
+
+    // Preload the rest in the background
+    for (let i = 2; i <= TOTAL_FRAMES; i++){
+      const img = new Image();
+      img.src = framePath(i);
+      frames[i - 1] = img;
+    }
+
+    window.addEventListener('scroll', onScroll, {passive:true});
+    window.addEventListener('resize', onResize, {passive:true});
+  })();
 })();
